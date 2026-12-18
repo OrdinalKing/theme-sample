@@ -1,7 +1,10 @@
+import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import VaultLayout from '../../components/VaultLayout.jsx';
 import SafeIcon from '../../components/SafeIcon.jsx';
 import { ACCOUNTS } from '../../data/accounts.js';
+import { VARIANTS } from '../../data/rewards.js';
+import { selectRewards, spinsLeftFor, todayISO } from '../../store/rewardsSlice.js';
 import { money } from '../../utils/format.js';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle.js';
 import './AccountsPage.css';
@@ -43,6 +46,37 @@ function VaultCard({ account: a }) {
   );
 }
 
+function RewardsBanner() {
+  const rewards = useSelector(selectRewards);
+  const today = todayISO();
+  const left = VARIANTS.reduce((n, v) => n + spinsLeftFor(rewards, v.id, today), 0);
+  return (
+    <Link to="/rewards" className="rewards-cta">
+      <span className="gift" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <rect x="4" y="10" width="16" height="10" rx="1.5" />
+          <rect x="3" y="7" width="18" height="3" rx="1" />
+          <path d="M12 7v13M12 7C10.5 4 7 3.6 7 5.6 7 7 12 7 12 7zM12 7c1.5-3 5-3.4 5-1.4C17 7 12 7 12 7z" />
+        </svg>
+      </span>
+      <span className="cta-text">
+        <b>Daily rewards</b>
+        <small>
+          {left
+            ? `${left} free turn${left === 1 ? '' : 's'} waiting across ${VARIANTS.length} spinners`
+            : 'All spun for today. New turns at midnight.'}
+        </small>
+      </span>
+      <span className="cta-go">
+        {left ? 'Spin now' : 'See rewards'}
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </span>
+    </Link>
+  );
+}
+
 export default function AccountsPage() {
   useDocumentTitle('Aurum Savings — Your vaults');
   const total = ACCOUNTS.reduce((sum, a) => sum + a.balance, 0);
@@ -79,6 +113,8 @@ export default function AccountsPage() {
           <strong style={{ fontSize: 20 }}>1 Oct</strong>
         </div>
       </section>
+
+      <RewardsBanner />
 
       <p className="wall-label">Your vaults</p>
       <div className="wall">

@@ -1,5 +1,7 @@
+build
 dist
 node_modules
 package-lock.json
+src/styles/tailwind.out.css
 # original static pages, kept as-is for reference
 sample2

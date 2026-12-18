@@ -1,0 +1,10 @@
+/* Tailwind CSS 3.2 (last version that runs on Node 12). Create React App 4 only
+   has PostCSS 7 and Tailwind 3 needs PostCSS 8, so this file is not imported
+   directly: `npm run css` (run by `npm start` and `npm run build`) compiles it
+   to tailwind.out.css with the Tailwind CLI, and src/index.jsx imports that.
+   Preflight, Tailwind's reset, is turned off in tailwind.config.cjs so the
+   converted pages keep their original look; `base` then only adds the --tw-*
+   variables utilities rely on. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

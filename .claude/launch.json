@@ -4,7 +4,7 @@
     {
       "name": "aurum-dev",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeArgs": ["start"],
       "port": 5173
     }
   ]
